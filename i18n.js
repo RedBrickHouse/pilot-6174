@@ -3,7 +3,8 @@
   var LANGS = ["en", "ko"];
   var T = {
   "en": {
-    "docTitle": "Pilot 6174: Orbital Survival",
+    searchTitle: "Pilot 6174: Orbital Survival | Hard Sci-Fi Survival Sim",
+    searchDescription: "Pilot an Apollo-inspired analog cockpit through a ruined universe. Master orbital mechanics and balance heat, power and detection to survive each voyage.",
     "scroll": "Scroll down",
     "play": "Play trailer",
     "subKo": "ORBITAL SURVIVAL",
@@ -32,6 +33,8 @@
     "finalLine": "You get one chance to reach Yendor."
   },
   "ko": {
+    searchTitle: "Pilot 6174: 궤도 생존기 | 하드 SF 생존 시뮬레이션",
+    searchDescription: "아폴로 시대를 닮은 아날로그 조종석에서 무너진 우주를 항해하는 하드 SF 생존 시뮬레이션입니다. 실제 궤도 역학을 익히고 열·전력·발각 위험을 관리하며 살아남으세요.",
     "subKo": "궤도 생존기",
     "subEn": "ORBITAL SURVIVAL",
     "tag": "1970년대 아날로그 조종석으로 무너진 우주를 건넙니다. <br>버튼 하나만 잘못 눌러도 돌아올 수 없습니다.",
@@ -56,7 +59,6 @@
     "specPlayers": "싱글 플레이어",
     "specLangs": "한국어, English, 日本語, 简体中文, Deutsch, Français, Русский, Українська, Polski, Português (Brasil)",
     "finalLine": "옌도르에 닿을 기회는 단 한 번뿐입니다.",
-    "docTitle": "Pilot 6174: 궤도 생존기 | Orbital Survival",
     "scroll": "아래로",
     "play": "트레일러 재생"
   }
@@ -64,7 +66,18 @@
   function apply(lang) {
     var t = T[lang]; if (!t) return;
     document.documentElement.lang = lang;
-    document.title = t.docTitle;
+    document.title = t.searchTitle;
+    var searchMeta = {
+      description: t.searchDescription,
+      "og:title": t.searchTitle,
+      "og:description": t.searchDescription,
+      "og:locale": {en:"en_US",ko:"ko_KR",zh:"zh_CN",ja:"ja_JP"}[lang]
+    };
+    Object.keys(searchMeta).forEach(function (key) {
+      var attribute = key === "description" ? "name" : "property";
+      var tag = document.querySelector('meta[' + attribute + '="' + key + '"]');
+      if (tag) tag.content = searchMeta[key];
+    });
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n"); if (t[k] !== undefined) el.innerHTML = t[k];
     });
