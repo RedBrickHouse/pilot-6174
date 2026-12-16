@@ -249,6 +249,9 @@
   function apply(lang) {
     var t = T[lang]; if (!t) return;
     document.documentElement.lang = lang;
+    document.querySelectorAll('a[href="https://redbrickhouse.gg/"], a[href="https://redbrickhouse.gg/ja/"]').forEach(function (link) {
+      link.href = lang === "ja" ? "https://redbrickhouse.gg/ja/" : "https://redbrickhouse.gg/";
+    });
     document.title = t.searchTitle;
     var searchMeta = {
       description: t.searchDescription,
