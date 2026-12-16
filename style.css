@@ -187,3 +187,9 @@ main{position:relative;z-index:1}
 .lang-btn:hover{color:#fff}
 .lang-btn.active{color:var(--green);border-bottom-color:var(--green)}
 .lang-sep{color:#3a413a}
+
+/* Japanese typography */
+html:lang(ja){--sans:"Noto Sans JP",sans-serif;line-break:strict}
+html:lang(ja) .btn,html:lang(ja) .top-links,html:lang(ja) .plate figcaption{letter-spacing:.04em}
+.lang-btn[data-lang="ja"]{font-family:"Noto Sans JP",sans-serif;letter-spacing:0}
+@media(max-width:400px){.top{padding-inline:12px}.top-links{gap:8px}.lang-switch{gap:3px}}

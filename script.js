@@ -39,7 +39,7 @@
     btn.addEventListener('click',function(){
       var f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&rel=0';
-      f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; f.title='Official Gameplay Trailer';
+      f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; f.title=document.querySelector('[data-i18n="hTx"]').textContent;
       box.innerHTML=''; box.appendChild(f);
     });
   });

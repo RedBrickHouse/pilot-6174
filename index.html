@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#060708">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;700&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <meta property="og:title" content="Pilot 6174: Orbital Survival | Hard Sci-Fi Survival Sim">
 <meta property="og:description" content="Pilot an Apollo-inspired analog cockpit through a ruined universe. Master orbital mechanics and balance heat, power and detection to survive each voyage.">
@@ -44,7 +44,7 @@
 
 <canvas id="stars" aria-hidden="true"></canvas>
 
-<aside class="fdai" id="fdai" aria-hidden="true" title="Reset attitude">
+<aside class="fdai" id="fdai" aria-hidden="true" title="Reset attitude" data-i18n-title="resetAttitude">
   <svg class="fdai-svg" viewBox="0 0 100 100">
     <defs>
       <clipPath id="fdClip"><circle cx="50" cy="50" r="38"/></clipPath>
@@ -74,11 +74,11 @@
 <header class="top">
   <a class="top-brand" href="#">PILOT 6174</a>
   <nav class="top-links">
-    <a href="#log">MISSION LOG</a>
-    <a href="#transmission">TRAILER</a>
-    <a href="#spec">SPEC</a>
-    <span class="lang-switch" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button><span class="lang-sep">/</span><button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">KR</button></span>
-    <a class="ext" href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener">[ STEAM ]</a>
+    <a href="#log" data-i18n="navLog">MISSION LOG</a>
+    <a href="#transmission" data-i18n="navTrailer">TRAILER</a>
+    <a href="#spec" data-i18n="navSpec">SPEC</a>
+    <span class="lang-switch" role="group" aria-label="Language" data-i18n-aria="aLanguage"><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button><span class="lang-sep">/</span><button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">KR</button><span class="lang-sep">/</span><button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button></span>
+    <a class="ext" href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener" data-steam-locale>[ STEAM ]</a>
   </nav>
 </header>
 
@@ -92,7 +92,7 @@
     <circle r="4" class="node"><animateMotion dur="34s" repeatCount="indefinite" path="M30,200 a470,150 0 1,0 940,0 a470,150 0 1,0 -940,0"/></circle>
     <circle r="2.4" class="node2"><animateMotion dur="19s" begin="-7s" repeatCount="indefinite" path="M200,200 a300,96 0 1,1 600,0 a300,96 0 1,1 -600,0"/></circle>
   </svg>
-  <p class="eyebrow">KOTGE ASTROWORKS PRESENTS</p>
+  <p class="eyebrow" data-i18n="presenter">KOTGE ASTROWORKS PRESENTS</p>
   <h1 class="logo">
     <span class="word">PILOT</span>
     <img class="digits" src="img/digits-6174.svg" alt="6174" width="300" height="100">
@@ -101,16 +101,16 @@
   <p class="tag" data-i18n="tag">Cross a broken universe from a 1970s analog cockpit. <br>One wrong button and there is no coming back.</p>
 
   <div class="readouts" aria-hidden="true">
-    <div class="ro"><span class="lbl">MISSION TIMER</span><span class="val" id="met">000:00:00</span></div>
+    <div class="ro"><span class="lbl" data-i18n="missionTimer">MISSION TIMER</span><span class="val" id="met">000:00:00</span></div>
     <div class="ro"><span class="lbl">&Delta;v</span><span class="val">27162.50</span></div>
     <div class="ro"><span class="lbl">VERB</span><span class="val" id="verb">16</span><span class="lbl">NOUN</span><span class="val" id="noun">38</span></div>
   </div>
 
   <div class="cta">
-    <a class="btn" href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener">[ WISHLIST ON STEAM ]</a>
-    <a class="btn ghost" href="#transmission">[ WATCH TRAILER ]</a>
+    <a class="btn" href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener" data-i18n="wishlist" data-steam-locale>[ WISHLIST ON STEAM ]</a>
+    <a class="btn ghost" href="#transmission" data-i18n="watchTrailer">[ WATCH TRAILER ]</a>
   </div>
-  <p class="release">COMING 2027</p>
+  <p class="release" data-i18n="release">COMING 2027</p>
   <a class="scroll" href="#log" aria-label="Scroll down" data-i18n-aria="scroll">ENTR<span></span></a>
 </section>
 
@@ -119,27 +119,27 @@
   <article class="entry reveal" data-log="01">
     <header class="entry-head">
       <span class="num">01</span>
-      <h2><span class="en">BACK TO ANALOG</span><span class="ko" data-i18n="h01">Every control by hand</span></h2>
+      <h2><span class="en" data-i18n="headingAnalog">BACK TO ANALOG</span><span class="ko" data-i18n="h01">Every control by hand</span></h2>
     </header>
     <div class="entry-body">
       <p data-i18n="p1">The δQ corrupts any machine that can think for itself. The smarter the hardware, the sooner it fell, and humanity went back to crude old technology.</p>
       <p data-i18n="p2">In a cockpit modeled on the 1970s Apollo command module, you flip toggle switches, press buttons, and read the gauges and warning lights yourself. Computer commands work like Apollo too: enter a two-digit code for VERB and another for NOUN.</p>
     </div>
     <figure class="plate">
-      <div class="frame"><img src="img/dsky.jpg" alt="DSKY 키패드와 디스플레이" loading="lazy" width="1600" height="900"></div>
-      <figcaption><span>PLATE 01</span><span>DSKY &middot; VERB 25 NOUN 04</span><span>LH2 TANK, MODEL A</span></figcaption>
+      <div class="frame"><img src="img/dsky.jpg" alt="DSKY 키패드와 디스플레이" data-i18n-alt="altDsky" loading="lazy" width="1600" height="900"></div>
+      <figcaption><span data-i18n="plate01">PLATE 01</span><span>DSKY &middot; VERB 25 NOUN 04</span><span data-i18n="tank">LH2 TANK, MODEL A</span></figcaption>
     </figure>
   </article>
 
   <div class="strip reveal" aria-hidden="true">
-    <div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="media/clip1.poster.avif"><source src="media/clip1.webm" type="video/webm"><source src="media/clip1.mp4" type="video/mp4"></video><span>ORBIT DISPLAY</span></div>
-    <div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="media/clip3.poster.avif"><source src="media/clip3.webm" type="video/webm"><source src="media/clip3.mp4" type="video/mp4"></video><span>SYSTEM MAP</span></div>
+    <div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="media/clip1.poster.avif"><source src="media/clip1.webm" type="video/webm"><source src="media/clip1.mp4" type="video/mp4"></video><span data-i18n="orbitDisplay">ORBIT DISPLAY</span></div>
+    <div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="media/clip3.poster.avif"><source src="media/clip3.webm" type="video/webm"><source src="media/clip3.mp4" type="video/mp4"></video><span data-i18n="systemMap">SYSTEM MAP</span></div>
   </div>
 
   <article class="entry reveal" data-log="02">
     <header class="entry-head">
       <span class="num">02</span>
-      <h2><span class="en">NEWTONIAN NAVIGATION</span><span class="ko" data-i18n="h02">There are no straight lines in space</span></h2>
+      <h2><span class="en" data-i18n="headingNavigation">NEWTONIAN NAVIGATION</span><span class="ko" data-i18n="h02">There are no straight lines in space</span></h2>
     </header>
     <div class="entry-body">
       <p data-i18n="p3">Point at your destination and fire the engine, and you will run out of fuel first or drift past the station into deep space. If you cannot read an orbit, you can leave, but you will never arrive.</p>
@@ -147,15 +147,15 @@
       <p data-i18n="p5">Travel between planets takes weeks to months, and some destinations take centuries. Hibernation lets you skip the long stretches, but the δQ keeps hunting while you sleep.</p>
     </div>
     <figure class="plate">
-      <div class="frame"><img src="img/panel-main.jpg" alt="메인 패널, 일반 조명" loading="lazy" width="1600" height="900"></div>
-      <figcaption><span>PLATE 02</span><span>MAIN PANEL &middot; NORMAL LIGHTING</span><span>&Delta;v 27162.50</span></figcaption>
+      <div class="frame"><img src="img/panel-main.jpg" alt="메인 패널, 일반 조명" data-i18n-alt="altMain" loading="lazy" width="1600" height="900"></div>
+      <figcaption><span data-i18n="plate02">PLATE 02</span><span data-i18n="mainNormal">MAIN PANEL &middot; NORMAL LIGHTING</span><span>&Delta;v 27162.50</span></figcaption>
     </figure>
   </article>
 
   <article class="entry reveal" data-log="03">
     <header class="entry-head">
       <span class="num">03</span>
-      <h2><span class="en">MANAGEMENT WARFARE</span><span class="ko" data-i18n="h03">Cool down, or stay hidden</span></h2>
+      <h2><span class="en" data-i18n="headingManagement">MANAGEMENT WARFARE</span><span class="ko" data-i18n="h03">Cool down, or stay hidden</span></h2>
     </header>
     <div class="entry-body">
       <p data-i18n="p6">The more power you feed your systems, the more heat builds up inside the ship. Deploying the radiators cools it down, but it also enlarges your radar signature and makes the δQ more likely to spot you.</p>
@@ -163,20 +163,20 @@
       <p data-i18n="p8">There is no answer that always works. Weigh the power you have left, the hull temperature, and the distance to the enemy, then choose which risk to take in that moment.</p>
     </div>
     <figure class="plate">
-      <div class="frame"><img src="img/panel-red.jpg" alt="메인 패널, 비상 조명" loading="lazy" width="1600" height="900"></div>
-      <figcaption><span>PLATE 03</span><span>MAIN PANEL &middot; EMERGENCY LIGHTING</span><span>THERMAL CRITICAL</span></figcaption>
+      <div class="frame"><img src="img/panel-red.jpg" alt="메인 패널, 비상 조명" data-i18n-alt="altRed" loading="lazy" width="1600" height="900"></div>
+      <figcaption><span data-i18n="plate03">PLATE 03</span><span data-i18n="mainEmergency">MAIN PANEL &middot; EMERGENCY LIGHTING</span><span data-i18n="thermal">THERMAL CRITICAL</span></figcaption>
     </figure>
   </article>
 
   <div class="strip reveal" aria-hidden="true">
-    <div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="media/clip4.poster.avif"><source src="media/clip4.webm" type="video/webm"><source src="media/clip4.mp4" type="video/mp4"></video><span>GEN / BAT / HEAT</span></div>
+    <div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="media/clip4.poster.avif"><source src="media/clip4.webm" type="video/webm"><source src="media/clip4.mp4" type="video/mp4"></video><span data-i18n="genHeat">GEN / BAT / HEAT</span></div>
     <div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="media/clip2.poster.avif"><source src="media/clip2.webm" type="video/webm"><source src="media/clip2.mp4" type="video/mp4"></video><span>VERB &middot; NOUN</span></div>
   </div>
 
   <article class="entry reveal" data-log="04">
     <header class="entry-head">
       <span class="num">04</span>
-      <h2><span class="en">A BROKEN UNIVERSE</span><span class="ko" data-i18n="h04">A fallen civilization, a new route every run</span></h2>
+      <h2><span class="en" data-i18n="headingUniverse">A BROKEN UNIVERSE</span><span class="ko" data-i18n="h04">A fallen civilization, a new route every run</span></h2>
     </header>
     <div class="entry-body">
       <p data-i18n="p9">Humanity once crossed the galaxy through Gateways, until the δQ brought down both civilization and the roads between the stars. The only lead left is a signal from the Yendor system.</p>
@@ -184,51 +184,51 @@
       <p data-i18n="p11">Run out of fuel, crash into a moon, or get caught in an anomaly, and the voyage is over. There is no save to load and no checkpoint to continue from.</p>
     </div>
     <figure class="plate">
-      <div class="frame"><img src="img/planet-scan.jpg" alt="천체 스캔 디스플레이" loading="lazy" width="1600" height="900"></div>
-      <figcaption><span>PLATE 04</span><span>BODY SCAN &middot; DESIG -4815A</span><span>MASS 4.861E24</span></figcaption>
+      <div class="frame"><img src="img/planet-scan.jpg" alt="천체 스캔 디스플레이" data-i18n-alt="altScan" loading="lazy" width="1600" height="900"></div>
+      <figcaption><span data-i18n="plate04">PLATE 04</span><span data-i18n="bodyScan">BODY SCAN &middot; DESIG -4815A</span><span data-i18n="mass">MASS 4.861E24</span></figcaption>
     </figure>
   </article>
 
   <section class="transmission reveal" id="transmission" data-log="TX">
     <header class="entry-head">
       <span class="num">TX</span>
-      <h2><span class="en">TRANSMISSION</span><span class="ko" data-i18n="hTx">Official gameplay trailer</span></h2>
+      <h2><span class="en" data-i18n="headingTransmission">TRANSMISSION</span><span class="ko" data-i18n="hTx">Official gameplay trailer</span></h2>
     </header>
     <div class="yt" data-id="-RiPo-RlyiM">
       <button class="yt-play" type="button" aria-label="Play trailer" data-i18n-aria="play">
         <img src="img/trailer-thumb.jpg" alt="" width="1280" height="720" loading="lazy">
-        <span class="yt-btn">[ PLAY ]</span>
+        <span class="yt-btn" data-i18n="playButton">[ PLAY ]</span>
       </button>
     </div>
   </section>
 
   <div class="duo reveal" data-log="05">
     <figure class="plate small">
-      <div class="frame"><img src="img/switches.jpg" alt="토글 스위치 클로즈업" loading="lazy" width="800" height="450"></div>
-      <figcaption><span>PLATE 05</span><span>HOLD: PROGRADE / RETRO</span></figcaption>
+      <div class="frame"><img src="img/switches.jpg" alt="토글 스위치 클로즈업" data-i18n-alt="altSwitches" loading="lazy" width="800" height="450"></div>
+      <figcaption><span data-i18n="plate05">PLATE 05</span><span data-i18n="hold">HOLD: PROGRADE / RETRO</span></figcaption>
     </figure>
     <figure class="plate small">
-      <div class="frame"><img src="img/radiator-panel.jpg" alt="라디에이터 패널" loading="lazy" width="800" height="450"></div>
-      <figcaption><span>PLATE 06</span><span>RADIATORS 1&ndash;4 &middot; NET POWER</span></figcaption>
+      <div class="frame"><img src="img/radiator-panel.jpg" alt="라디에이터 패널" data-i18n-alt="altRadiators" loading="lazy" width="800" height="450"></div>
+      <figcaption><span data-i18n="plate06">PLATE 06</span><span data-i18n="radiators">RADIATORS 1&ndash;4 &middot; NET POWER</span></figcaption>
     </figure>
   </div>
 
   <section class="spec reveal" id="spec" data-log="SP">
     <dl>
-      <div><dt>TITLE</dt><dd data-i18n="specTitle">Pilot 6174: Orbital Survival</dd></div>
-      <div><dt>GENRE</dt><dd data-i18n="specGenre">Hard sci-fi survival sim &middot; Strategy &middot; Roguelike</dd></div>
-      <div><dt>DEVELOPER</dt><dd>Kotge Astroworks Inc.</dd></div>
-      <div><dt>RELEASE</dt><dd>2027</dd></div>
-      <div><dt>PLATFORM</dt><dd>Steam &middot; Windows / macOS / Linux</dd></div>
-      <div><dt>PLAYERS</dt><dd data-i18n="specPlayers">Single-player</dd></div>
-      <div><dt>LANGUAGES</dt><dd data-i18n="specLangs">Korean, English, Japanese, Simplified Chinese, German, French, Russian, Ukrainian, Polish, Portuguese (Brazil)</dd></div>
-      <div><dt>MIN SPEC</dt><dd>Windows 10 &middot; Intel Core i3 &middot; 8 GB RAM &middot; DirectX 11 &middot; 2 GB</dd></div>
+      <div><dt data-i18n="labelTitle">TITLE</dt><dd data-i18n="specTitle">Pilot 6174: Orbital Survival</dd></div>
+      <div><dt data-i18n="labelGenre">GENRE</dt><dd data-i18n="specGenre">Hard sci-fi survival sim &middot; Strategy &middot; Roguelike</dd></div>
+      <div><dt data-i18n="labelDeveloper">DEVELOPER</dt><dd>Kotge Astroworks Inc.</dd></div>
+      <div><dt data-i18n="labelRelease">RELEASE</dt><dd>2027</dd></div>
+      <div><dt data-i18n="labelPlatform">PLATFORM</dt><dd>Steam &middot; Windows / macOS / Linux</dd></div>
+      <div><dt data-i18n="labelPlayers">PLAYERS</dt><dd data-i18n="specPlayers">Single-player</dd></div>
+      <div><dt data-i18n="labelLanguages">LANGUAGES</dt><dd data-i18n="specLangs">Korean, English, Japanese, Simplified Chinese, German, French, Russian, Ukrainian, Polish, Portuguese (Brazil)</dd></div>
+      <div><dt data-i18n="labelMinSpec">MIN SPEC</dt><dd>Windows 10 &middot; Intel Core i3 &middot; 8 GB RAM &middot; DirectX 11 &middot; 2 GB</dd></div>
     </dl>
   </section>
 
   <section class="final reveal" data-log="GO">
     <p class="final-line" data-i18n="finalLine">You get one chance to reach Yendor.</p>
-    <a class="btn big" href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener">[ WISHLIST ON STEAM ]</a>
+    <a class="btn big" href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener" data-i18n="wishlist" data-steam-locale>[ WISHLIST ON STEAM ]</a>
   </section>
 
 </main>
@@ -236,15 +236,15 @@
 <footer class="foot">
   <div class="partners"><a class="partner" href="https://redbrickhouse.gg/" target="_blank" rel="noopener"><img class="p-logo" src="img/rbh-logo.svg" alt="RED BRICK HOUSE" width="228" height="66"></a><span class="p-sep" aria-hidden="true"></span><div class="partner"><img class="p-dev-logo" src="img/kotge-logo.png" alt="Kotge Astroworks"></div></div>
   <nav class="foot-links">
-    <a href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener">[ Steam ]</a>
+    <a href="https://store.steampowered.com/app/4262800/" target="_blank" rel="noopener" data-steam-locale>[ Steam ]</a>
     <a href="https://discord.gg/hRxprbqTuw" target="_blank" rel="noopener">[ Discord ]</a>
-    <a href="https://www.youtube.com/watch?v=JEgkQa9Un_s" target="_blank" rel="noopener" title="Devlog #2 · 2026-10-08 KST">[ YouTube · Devlog #2 ]</a>
+    <a href="https://www.youtube.com/watch?v=JEgkQa9Un_s" target="_blank" rel="noopener" title="Devlog #2 · 2026-10-08 KST" data-i18n-title="devlogTitle" data-i18n="devlog">[ YouTube · Devlog #2 ]</a>
     <a href="https://www.instagram.com/kotgeastroworks/" target="_blank" rel="noopener">[ Instagram ]</a>
   </nav>
-  <p class="legal">&copy; 2026 Kotge Astroworks Inc. Published by RED BRICK HOUSE. All rights reserved.</p>
+  <p class="legal" data-i18n="legal">&copy; 2026 Kotge Astroworks Inc. Published by RED BRICK HOUSE. All rights reserved.</p>
 </footer>
 
-<script src="i18n.js?v=20261214-search"></script>
-<script src="script.js"></script>
+<script src="i18n.js?v=20261216-ja"></script>
+<script src="script.js?v=20261216-ja"></script>
 </body>
 </html>
