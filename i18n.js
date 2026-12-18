@@ -200,7 +200,7 @@
   "navSpec": "製品情報",
   "presenter": "KOTGE ASTROWORKSがお届けする",
   "missionTimer": "経過時間",
-  "wishlist": "[ Steamでウィッシュリストに追加 ]",
+  "wishlist": "[ Steamで<wbr><span style=\"white-space:nowrap\">ウィッシュリスト ]</span>",
   "watchTrailer": "[ トレーラーを見る ]",
   "release": "2027年発売予定",
   "headingAnalog": "アナログへの回帰",
@@ -249,8 +249,12 @@
   function apply(lang) {
     var t = T[lang]; if (!t) return;
     document.documentElement.lang = lang;
-    document.querySelectorAll('a[href="https://redbrickhouse.gg/"], a[href="https://redbrickhouse.gg/ja/"]').forEach(function (link) {
-      link.href = lang === "ja" ? "https://redbrickhouse.gg/ja/" : "https://redbrickhouse.gg/";
+    document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (link) {
+      var url = new URL(link.href);
+      url.pathname = {ko:"/",en:"/en/",zh:"/zh/",ja:"/ja/"}[lang];
+      if (lang === "ko") url.searchParams.set("lang", "ko");
+      else url.searchParams.delete("lang");
+      link.href = url.href;
     });
     document.title = t.searchTitle;
     var searchMeta = {
@@ -286,11 +290,18 @@
     document.querySelectorAll(".yt iframe").forEach(function (frame) { frame.title = t.hTx; });
     try { localStorage.setItem("pilot6174_lang", lang); } catch (e) {}
   }
-  window.setLang = apply;
+  window.setLang = function (lang) {
+    if (LANGS.indexOf(lang) < 0) return;
+    apply(lang);
+    var url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  };
   function initial() {
     try { var q = new URLSearchParams(location.search).get("lang"); if (q && LANGS.indexOf(q) >= 0) return q; } catch (e) {}
     var l = null; try { l = localStorage.getItem("pilot6174_lang"); } catch (e) {}
     if (l && LANGS.indexOf(l) >= 0) return l;
+    if (/^ja(?:-|$)/i.test(navigator.language || "")) return "ja";
     return "en";
   }
   if (document.readyState !== "loading") apply(initial());
