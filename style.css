@@ -193,3 +193,7 @@ html:lang(ja){--sans:"Noto Sans JP",sans-serif;line-break:strict}
 html:lang(ja) .btn,html:lang(ja) .top-links,html:lang(ja) .plate figcaption{letter-spacing:.04em}
 .lang-btn[data-lang="ja"]{font-family:"Noto Sans JP",sans-serif;letter-spacing:0}
 @media(max-width:400px){.top{padding-inline:12px}.top-links{gap:8px}.lang-switch{gap:3px}}
+
+/* Simplified Chinese typography */
+html:lang(zh){--sans:"Noto Sans SC",sans-serif;line-break:strict}
+html:lang(zh) .btn,html:lang(zh) .top-links,html:lang(zh) .plate figcaption{letter-spacing:.04em}

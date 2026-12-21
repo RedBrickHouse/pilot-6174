@@ -1,6 +1,6 @@
-/* Pilot 6174 i18n: en (default) / ko / ja */
+/* Pilot 6174 i18n: en (default) / ko / zh / ja */
 (function () {
-  var LANGS = ["en", "ko", "ja"];
+  var LANGS = ["en", "ko", "zh", "ja"];
   var T = {
   "en": {
   "aLanguage": "Language",
@@ -244,11 +244,92 @@
   "devlogTitle": "開発日誌 #2 · 2026年10月8日 KST",
   "legal": "&copy; 2026 Kotge Astroworks Inc. パブリッシャー：RED BRICK HOUSE. 無断転載を禁じます。",
   "ogImageAlt": "Pilot 6174 公式アートワーク"
+},
+ "zh": {
+  "aLanguage": "语言",
+  "resetAttitude": "重置姿态",
+  "navLog": "航行日志",
+  "navTrailer": "预告片",
+  "navSpec": "游戏信息",
+  "presenter": "KOTGE ASTROWORKS 出品",
+  "missionTimer": "任务计时",
+  "wishlist": "[ 在 Steam 上加入愿望单 ]",
+  "watchTrailer": "[ 观看预告片 ]",
+  "release": "预计 2027 年发售",
+  "headingAnalog": "回归模拟时代",
+  "headingNavigation": "牛顿力学下的航行",
+  "headingManagement": "资源管理之战",
+  "headingUniverse": "破碎的宇宙",
+  "headingTransmission": "影像传输",
+  "altDsky": "DSKY 键盘与显示屏",
+  "altMain": "正常照明下的主控制面板",
+  "altRed": "应急照明下的主控制面板",
+  "altScan": "天体扫描显示屏",
+  "altSwitches": "拨动开关特写",
+  "altRadiators": "散热器控制面板",
+  "plate01": "图 01",
+  "plate02": "图 02",
+  "plate03": "图 03",
+  "plate04": "图 04",
+  "plate05": "图 05",
+  "plate06": "图 06",
+  "tank": "A 型液氢储罐",
+  "mainNormal": "主控制面板 &middot; 正常照明",
+  "mainEmergency": "主控制面板 &middot; 应急照明",
+  "thermal": "温度临界",
+  "bodyScan": "天体扫描 &middot; 编号 -4815A",
+  "mass": "质量 4.861E24",
+  "hold": "姿态保持：顺行 / 逆行",
+  "radiators": "散热器 1&ndash;4 &middot; 净功率",
+  "orbitDisplay": "轨道显示",
+  "systemMap": "星系地图",
+  "genHeat": "发电 / 电池 / 热量",
+  "playButton": "[ 播放 ]",
+  "labelTitle": "游戏名称",
+  "labelGenre": "类型",
+  "labelDeveloper": "开发商",
+  "labelRelease": "发售时间",
+  "labelPlatform": "平台",
+  "labelPlayers": "玩家人数",
+  "labelLanguages": "支持语言",
+  "labelMinSpec": "最低配置",
+  "devlog": "[ YouTube · 开发日志 #2 ]",
+  "devlogTitle": "开发日志 #2 · 2026-10-08 KST",
+  "legal": "&copy; 2026 Kotge Astroworks Inc. 由 RED BRICK HOUSE 发行。保留所有权利。",
+  "ogImageAlt": "Pilot 6174: 轨道生存记 官方美术图",
+  "searchTitle": "Pilot 6174: 轨道生存记 | 硬科幻生存模拟",
+  "searchDescription": "在阿波罗时代风格的模拟驾驶舱中，航行于文明崩塌后的宇宙。掌握轨道力学，权衡热量、电力与被发现的风险，在每次航程中生存下来。",
+  "scroll": "向下滚动",
+  "play": "播放预告片",
+  "subKo": "轨道生存记",
+  "subEn": "ORBITAL SURVIVAL",
+  "tag": "驾驶 1970 年代的模拟驾驶舱，穿越破碎的宇宙。<br>按错一个按钮，就可能再也无法返航。",
+  "h01": "一切操作，亲手完成",
+  "h02": "在太空中，没有直达的路线",
+  "h03": "降温，还是隐藏踪迹",
+  "h04": "崩塌的文明，每次不同的航路",
+  "hTx": "官方实机预告片",
+  "p1": "δQ 会侵蚀任何能够独立思考的机器。越智能的设备越早沦陷，人类最终只能回到笨重而古老的技术。",
+  "p2": "驾驶舱以 1970 年代的阿波罗指令舱为原型。你需要亲手拨动开关、按下按钮，并查看仪表和警告灯。计算机指令也沿用阿波罗的方式：分别为 VERB 和 NOUN 输入两位数字代码。",
+  "p3": "只把船头对准目的地并点火，要么会先耗尽燃料，要么会错过空间站，漂向深空。不懂轨道，就算能够出发，也无法抵达。",
+  "p4": "匹配目标的轨道与相位，利用引力助推节省 ΔV，并计算与空间站交会的航线。",
+  "p5": "行星间的航行需要数周到数月，有些目的地甚至要数百年才能抵达。冬眠可以让你跳过漫长的旅程，但在你沉睡时，δQ 仍在追踪。",
+  "p6": "给系统供应的电力越多，船内积聚的热量就越多。展开散热器可以降温，却也会增大雷达反射面积，让 δQ 更容易发现你。",
+  "p7": "当 δQ 的飞行器前来拦截，你必须决定：收起散热器隐藏踪迹，为轨道炮充能迎战，还是点火逃离。",
+  "p8": "没有永远有效的答案。权衡剩余电力、船体温度和敌人的距离，决定此刻愿意承担哪一种风险。",
+  "p9": "人类曾通过星门穿梭银河，直到 δQ 摧毁了文明，也摧毁了连接群星的道路。唯一剩下的线索，是来自 Yendor 星系的一段信号。",
+  "p10": "每次穿过星门，都会来到从未见过的星系。奇异的行星、异常现象和废弃飞船，每次出现的位置与组合都不同。",
+  "p11": "燃料耗尽、坠毁在卫星上，或被卷入异常现象，航行便宣告结束。没有可以读取的存档，也没有能够重新开始的检查点。",
+  "specTitle": "Pilot 6174: 轨道生存记",
+  "specGenre": "硬科幻生存模拟 &middot; 策略 &middot; Roguelike",
+  "specPlayers": "单人",
+  "specLangs": "韩语、英语、日语、简体中文、德语、法语、俄语、乌克兰语、波兰语、葡萄牙语（巴西）",
+  "finalLine": "抵达 Yendor 的机会，只有一次。"
 }
 };
   function apply(lang) {
     var t = T[lang]; if (!t) return;
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
     document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (link) {
       var url = new URL(link.href);
       url.pathname = {ko:"/",en:"/en/",zh:"/zh/",ja:"/ja/"}[lang];
@@ -262,7 +343,7 @@
       "og:title": t.searchTitle,
       "og:description": t.searchDescription,
       "og:image:alt": t.ogImageAlt,
-      "og:locale": {en:"en_US",ko:"ko_KR",ja:"ja_JP"}[lang]
+      "og:locale": {en:"en_US",ko:"ko_KR",zh:"zh_CN",ja:"ja_JP"}[lang]
     };
     Object.keys(searchMeta).forEach(function (key) {
       var attribute = key === "description" ? "name" : "property";
@@ -277,7 +358,7 @@
     });
     document.querySelectorAll("a[data-steam-locale]").forEach(function (el) {
       var url = new URL(el.href);
-      url.searchParams.set("l", { ko: "koreana", en: "english", ja: "japanese" }[lang]);
+      url.searchParams.set("l", { ko: "koreana", en: "english", zh: "schinese", ja: "japanese" }[lang]);
       el.href = url.href;
     });
     ["alt", "title"].forEach(function (attribute) {
