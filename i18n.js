@@ -55,7 +55,7 @@
   "legal": "&copy; 2026 Kotge Astroworks Inc. Published by RED BRICK HOUSE. All rights reserved.",
   "ogImageAlt": "Pilot 6174 official artwork",
     searchTitle: "Pilot 6174: Orbital Survival | Official Website",
-    searchDescription: "Pilot an Apollo-inspired analog cockpit through a ruined universe. Master orbital mechanics and balance heat, power and detection to survive each voyage.",
+    searchDescription: "In this hard sci-fi survival sim, you adjust your orbit from an Apollo-inspired cockpit. Deploying the radiators cools the ship but makes it easier to spot on enemy radar.",
     "scroll": "Scroll down",
     "play": "Play trailer",
     "subKo": "ORBITAL SURVIVAL",
@@ -136,7 +136,7 @@
   "legal": "&copy; 2026 Kotge Astroworks Inc. Published by RED BRICK HOUSE. All rights reserved.",
   "ogImageAlt": "Pilot 6174 official artwork",
     searchTitle: "Pilot 6174: 궤도 생존기 | 공식 홈페이지",
-    searchDescription: "아폴로 시대를 닮은 아날로그 조종석에서 무너진 우주를 항해하는 하드 SF 생존 시뮬레이션입니다. 실제 궤도 역학을 익히고 열·전력·발각 위험을 관리하며 살아남으세요.",
+    searchDescription: "아폴로 사령선을 본뜬 조종석에서 우주선의 궤도를 조정하는 하드 SF 생존 시뮬레이션입니다. 라디에이터를 펼치면 선체 온도는 낮아지지만 적의 레이더에 포착될 위험이 커집니다.",
     "subKo": "궤도 생존기",
     "subEn": "ORBITAL SURVIVAL",
     "tag": "1970년대 아날로그 조종석으로 무너진 우주를 건넙니다. <br>버튼 하나만 잘못 눌러도 돌아올 수 없습니다.",
@@ -166,7 +166,7 @@
   },
  "ja": {
   "searchTitle": "Pilot 6174: Orbital Survival | 公式サイト",
-  "searchDescription": "アポロ時代を思わせるアナログ操縦席から、崩壊した宇宙を航行するハードSFサバイバルシミュレーション。軌道力学を学び、熱・電力・敵に発見されるリスクを管理して生き延びよう。",
+  "searchDescription": "アポロ司令船をモデルにした操縦席で宇宙船の軌道を調整するハードSFサバイバルシミュレーション。ラジエーターを展開すると船体を冷やせますが、敵のレーダーに捉えられやすくなります。",
   "scroll": "下へスクロール",
   "play": "トレーラーを再生",
   "subKo": "軌道上のサバイバル",
@@ -298,7 +298,7 @@
   "legal": "&copy; 2026 Kotge Astroworks Inc. 由 RED BRICK HOUSE 发行。保留所有权利。",
   "ogImageAlt": "Pilot 6174: 轨道生存记 官方美术图",
   "searchTitle": "Pilot 6174: 轨道生存记 | 官方网站",
-  "searchDescription": "在阿波罗时代风格的模拟驾驶舱中，航行于文明崩塌后的宇宙。掌握轨道力学，权衡热量、电力与被发现的风险，在每次航程中生存下来。",
+  "searchDescription": "这款硬科幻生存模拟游戏让玩家坐进仿照阿波罗指令舱设计的驾驶舱，亲手调整飞船轨道。展开散热器能为飞船降温，却也让飞船更容易被敌方雷达发现。",
   "scroll": "向下滚动",
   "play": "播放预告片",
   "subKo": "轨道生存记",
@@ -333,22 +333,8 @@
     document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (link) {
       var url = new URL(link.href);
       url.pathname = {ko:"/",en:"/en/",zh:"/zh/",ja:"/ja/"}[lang];
-      if (lang === "ko") url.searchParams.set("lang", "ko");
-      else url.searchParams.delete("lang");
+      url.searchParams.delete("lang");
       link.href = url.href;
-    });
-    document.title = t.searchTitle;
-    var searchMeta = {
-      description: t.searchDescription,
-      "og:title": t.searchTitle,
-      "og:description": t.searchDescription,
-      "og:image:alt": t.ogImageAlt,
-      "og:locale": {en:"en_US",ko:"ko_KR",zh:"zh_CN",ja:"ja_JP"}[lang]
-    };
-    Object.keys(searchMeta).forEach(function (key) {
-      var attribute = key === "description" ? "name" : "property";
-      var tag = document.querySelector('meta[' + attribute + '="' + key + '"]');
-      if (tag) tag.content = searchMeta[key];
     });
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n"); if (t[k] !== undefined) el.innerHTML = t[k];
@@ -367,24 +353,35 @@
         if (t[key] !== undefined) el.setAttribute(attribute, t[key]);
       });
     });
-    document.querySelectorAll(".lang-btn").forEach(function (b) { var selected = b.getAttribute("data-lang") === lang; b.classList.toggle("active", selected); b.setAttribute("aria-pressed", String(selected)); });
+    document.querySelectorAll(".lang-btn").forEach(function (b) { var selected = b.getAttribute("data-lang") === lang; b.classList.toggle("active", selected); b.setAttribute("aria-current", selected ? "page" : "false"); });
     document.querySelectorAll(".yt iframe").forEach(function (frame) { frame.title = t.hTx; });
     try { localStorage.setItem("pilot6174_lang", lang); } catch (e) {}
   }
-  window.setLang = function (lang) {
-    if (LANGS.indexOf(lang) < 0) return;
-    apply(lang);
+  // Each published language has its own HTML, including the default at /.
+  function languageURL(lang) {
+    var locale = lang === "zh" ? "zh-Hans" : lang;
+    var alternate = document.querySelector('link[hreflang="' + locale + '"]');
     var url = new URL(location.href);
-    url.searchParams.set("lang", lang);
-    history.replaceState(null, "", url.pathname + url.search + url.hash);
-  };
-  function initial() {
-    try { var q = new URLSearchParams(location.search).get("lang"); if (q && LANGS.indexOf(q) >= 0) return q; } catch (e) {}
-    var l = null; try { l = localStorage.getItem("pilot6174_lang"); } catch (e) {}
-    if (l && LANGS.indexOf(l) >= 0) return l;
-    if (/^ja(?:-|$)/i.test(navigator.language || "")) return "ja";
-    return "en";
+    url.pathname = new URL(alternate.href).pathname;
+    url.searchParams.delete("lang");
+    return url;
   }
-  if (document.readyState !== "loading") apply(initial());
-  else document.addEventListener("DOMContentLoaded", function () { apply(initial()); });
+  function languageLinks() {
+    document.querySelectorAll("a.lang-btn").forEach(function (a) {
+      a.href = languageURL(a.dataset.lang).href;
+    });
+  }
+  function initial() {
+    // Accept old shared ?lang= links without changing this document's canonical.
+    var requested = new URLSearchParams(location.search).get("lang");
+    if (LANGS.indexOf(requested) >= 0) {
+      location.replace(languageURL(requested).href);
+      return;
+    }
+    apply(document.documentElement.lang.split("-")[0]);
+    languageLinks();
+    window.addEventListener("hashchange", languageLinks);
+  }
+  if (document.readyState !== "loading") initial();
+  else document.addEventListener("DOMContentLoaded", initial);
 })();
